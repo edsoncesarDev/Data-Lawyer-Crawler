@@ -21,7 +21,7 @@ public static class DependencyInjectionAPI
     {
         var host = configuration["DBHOST"] ?? "localhost";
         var port = configuration["DBPORT"] ?? "3306";
-        var password = configuration["DBPASSWORD"] ?? "D4taL4wy3r@";
+        var password = configuration["DBPASSWORD"] ?? throw new InvalidOperationException("Defina a variável de ambiente DBPASSWORD.");
 
         string mySqlConnection = $"server={host};userid=root;"
         + $"pwd={password};port={port};database=DataLawyerDB";
