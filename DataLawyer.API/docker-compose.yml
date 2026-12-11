@@ -10,7 +10,7 @@ services:
     volumes: 
         - ./DataLawyer.Infrastructure/_MySQL_Init_Script:/docker-entrypoint-initdb.d
     environment: 
-        - MYSQL_ROOT_PASSWORD=D4taL4wy3r@
+        - MYSQL_ROOT_PASSWORD=${DBPASSWORD:?Defina DBPASSWORD no arquivo .env}
         - bind-adress=0.0.0.0
 
   datalawyer.api:
@@ -22,6 +22,8 @@ services:
         - "5000:80"
     environment:
         - DBHOST=mysql
+        - DBPASSWORD=${DBPASSWORD:?Defina DBPASSWORD no arquivo .env}
+        - Jwt__SecretKey=${JWT_SECRET:?Defina JWT_SECRET no arquivo .env}
         - ASPNETCORE_ENVIRONMENT=Development
     depends_on:
        - mysql
